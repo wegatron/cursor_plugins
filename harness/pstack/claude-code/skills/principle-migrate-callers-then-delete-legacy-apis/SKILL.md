@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # Migrate Callers Then Delete Legacy APIs
 
+In Claude Code, read [the client adapter](../../docs/harness/claude-code.md) before executing this skill.
+
 - Update tests to assert the new contract, and delete tests that only protect pre-refactor implementation details
 
 **When this applies:**

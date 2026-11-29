@@ -1,9 +1,10 @@
-### Opening a PR
+### Opening a PR or MR
 
-Invoked at the end of every other playbook.
+This playbook prepares a review description during work and publishes only when the parent task is complete. It does not require GitHub and does not publish a ticket independently.
 
-Work from a git worktree off trunk, and keep unrelated work out of it. Rebase into small, landable commits. Run `/deslop` from `cursor-team-kit` over the diff before commit.
-
-Title: `type(scope): subject`, naming a real symbol when one carries the change. Body: a one-minute briefing under 40 lines with these `##` headings in order, dropping empty ones: `## Why`, `## What changed`, `## Scope`, `## Tradeoffs` (only rejected alternatives a reviewer would otherwise ask about), `## Blast Radius`, `## Verification`.
-
-Stack follow-ups by base branch. Open PRs ready, through the run's PR tool with `draft: false`. Without one, use `gh pr create` without `--draft`, or `origin pr create --status open` when Origin's CLI resolves the repository. Opening a PR does not start a babysit.
+1. Resolve the actual source project's workflow, review platform, target branch and publication authority. Preserve unrelated work. Plan one or more reviewable MR slices with dependencies; ticket, commit and MR counts need not match.
+2. Maintain a local draft for each slice from the planning stage, in the project's task material location. Incrementally replace proposed scope with actual changes, tradeoffs and evidence. Pair each draft with an exact commit range or diff so the user can review a small part early. Record the reviewed version and feedback in the task index, not as boilerplate in the eventual remote body.
+3. Use technical-writing and unslop. Prefer the project template; otherwise title `type(scope): subject` and a short briefing under 40 lines: Why, What changed, Scope, Tradeoffs, Blast Radius, Verification, dropping empty headings. Never describe pending work as verified. Run available deslop and no-comments within the approved scope before final code review; missing required tools are explicit gaps.
+4. After all task tickets and integrated checks are complete, reconcile each draft with final commits, dependencies and validation. Ordered small commits remain unless project checks require combining red checkpoints with fixes. Each proposed intermediate merge state must be acceptable; don't split inseparable behavior merely to shrink the diff.
+5. Under existing publication authority, push the confirmed branch set and create the review requests with the actual platform's tools. Use host tools when exposed. Do not call GitHub commands for another forge. Preserve the project's ready/draft conventions, replace local-only evidence links with accessible ones and index the created URLs. Link requests in the host when supported. This step neither authorizes merging nor starts babysitting.
+6. Changes after early review show their incremental diff; a SHA-only rewrite can reuse review only after checking full patch, boundaries and relevant context. Update affected drafts and existing MRs, not a new MR per fix.

@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # Statechart
 
+In Claude Code, read [the client adapter](../../docs/harness/claude-code.md) before executing this skill.
+
 The chart shows how a system moves between states, in the words of the person who reads it. That person, the reader, decides whether the behavior is right.
 
 ## Run

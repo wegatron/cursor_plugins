@@ -1,8 +1,11 @@
 # Run work while you sleep
 
+> Upstream environment reference. Cursor-only paths, wake commands and early PR examples on this page apply only to that original environment. For this fork use [installation](../../README.md#install) and [task confirmation/delivery](../../skills/poteto-mode/SKILL.md#task-delivery); local MR drafts are reviewed during work and remote publication waits for the whole task. This notice does not waive evidence, scope or model-selection requirements.
+
+
 This is the payoff for everything before it. An agent you can trust to verify its own work is an agent you can leave alone with a hard task. What makes that safe isn't hope. It's a checkable finish condition, an isolated worktree or cloud agent, and a decision log you audit in the morning.
 
-![She waves goodnight from the door while robots keep the factory running, one updating a DECISION LOG wall board under a BUILD LOOP ACTIVE sign.](./images/overnight.jpg)
+![She waves goodnight from the door while robots keep the factory running, one updating a DECISION LOG wall board under a BUILD LOOP ACTIVE sign.](images/overnight.jpg)
 
 ## Earn the trust before the loop
 
@@ -16,6 +19,8 @@ A loop you don't trust just produces unchecked work faster, and the mess compoun
 Make the loop autonomous only after all four hold. Until then, run it while you watch.
 
 ## The overnight contract
+
+> Upstream environment reference for this section: Cursor/GitHub-specific examples below are conditional. Use the active client adapter and project platform; local MR drafts develop during the task and remote publication waits for all tickets and integrated verification.
 
 A good handoff has the goal, the finish condition, permissions, and an escape hatch. It doesn't need to be long:
 
@@ -93,6 +98,8 @@ A whole program, such as a migration across many packages, has no playbook of it
 
 ## Run many projects in parallel
 
+> Upstream environment reference for this section: Cursor/GitHub-specific examples below are conditional. Use the active client adapter and project platform; local MR drafts develop during the task and remote publication waits for all tickets and integrated verification.
+
 A [Cursor Project](https://cursor.com/blog/projects) gives one coordinator agent a persistent thread. The coordinator doesn't write code. It directs subagents, which run in the cloud by default, so the work continues when your laptop is closed. Start your prompts to the coordinator with `/poteto-mode`, and the subagents it spawns follow the playbooks. Each agent it starts reads [`worker.md`](../../skills/poteto-mode/worker.md) first, so workers hold to the kickoff's bar, decide reversible calls instead of asking you, and open PRs ready for review.
 
 A few habits help:
@@ -110,13 +117,15 @@ One prompt can carry a whole Project, from research through execution:
 
 ## Let loops start themselves
 
+> Upstream environment reference for this section: Cursor/GitHub-specific examples below are conditional. Use the active client adapter and project platform; local MR drafts develop during the task and remote publication waits for all tickets and integrated verification.
+
 Every loop above still waits for you to start it. A scheduled or event-driven automation removes that step. Software maintenance splits into stages that suit this well: triage a report, reproduce it, fix it, verify the fix. Two rules keep such a line trustworthy:
 
 - Every stage can stop the line. Triage can decide the report is expected behavior, repro can fail to reproduce it, and the fixer can judge the change too risky. Each of those outcomes is useful, because it keeps bad work from reaching the next stage, where it costs more to undo.
 - Every stage hands over evidence. Repro attaches screenshots and video of the broken state, and the fix attaches before-and-after proof. A human can then check that the agent fixed the right thing before reading a line of code.
 
-pstack ships this as a dormant [automation pack](https://github.com/cursor/plugins/blob/main/pstack/automations/benny/README.md) for Slack issue reports. One automation triages each report. The other reproduces confirmed bugs and may prepare a small draft fix. Point an agent at its [`FOR_AGENTS.md`](https://github.com/cursor/plugins/blob/main/pstack/automations/benny/FOR_AGENTS.md) and name the target repository to set it up.
+pstack ships this as a dormant [automation pack](https://github.com/wegatron/cursor_plugins/blob/main/pstack/automations/benny/README.md) for Slack issue reports. One automation triages each report. The other reproduces confirmed bugs and may prepare a small draft fix. Point an agent at its [`FOR_AGENTS.md`](https://github.com/wegatron/cursor_plugins/blob/main/pstack/automations/benny/FOR_AGENTS.md) and name the target repository to set it up.
 
 **Pitfall:** a duration is not a finish condition. "work on this for 4 hours" gives the agent nothing to check, and you'll wake up to four hours of motion instead of a result. Give `/loop` a predicate that can pass or fail.
 
-Next: [Steer with principle names](./08-principles.md).
+Next: [Steer with principle names](08-principles.md).

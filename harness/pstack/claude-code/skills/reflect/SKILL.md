@@ -6,7 +6,10 @@ disable-model-invocation: true
 
 # Reflect
 
-In Claude Code, read [the Claude Code adapter](../../docs/harness/claude-code.md) once per session before you follow this skill. It maps the Cursor names in pstack skills to Claude Code.
+In Claude Code, read [the client adapter](../../docs/harness/claude-code.md) before executing this skill.
+
+Resolve <project-skills> and <user-skills> through the active client adapter and existing project convention. Codex/Pi project skills default to .agents/skills; Claude uses .claude/skills. Existing fork skills are edited in their authority source, not a new same-named client copy.
+
 
 Mine this conversation for durable learnings and route each to an edit on an existing skill.
 
@@ -16,4 +19,4 @@ Keep a finding only if it will still hold in six months, would change what a fut
 
 Present Accepted (problem, proposal, skill), Rejected (reason) and Backlog, and wait for approval before editing any skill.
 
-Never edit a skill under `plugins/cache/`. Before approval, show its destination, `.cursor/skills/<skill>/` or `~/.cursor/skills/<skill>/`. After approval, copy the skill folder there and edit the copy. Never open a PR or push.
+Never edit a skill under `plugins/cache/`. Before approval, show its destination, `<project-skills>/<skill>/` or `<user-skills>/<skill>/`. After approval, copy the skill folder there and edit the copy. Never open a PR or push.

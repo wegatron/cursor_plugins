@@ -14,28 +14,33 @@ fork it. improve it. make it yours. PRs are welcome!
 
 ## install
 
-```bash
-/add-plugin pstack
+This fork preserves pstack workflows and adapts them to Claude Code, Codex and Pi, including T3 when its tools are available. Source: https://github.com/wegatron/cursor_plugins. Use only one active pstack installation per client.
+
+Claude Code:
+
+```text
+/plugin marketplace add wegatron/cursor_plugins
+/plugin install pstack@wegatron-plugins
 ```
 
-in claude code:
+Codex or Pi: install the complete skill group from the portable package with Skills CLI, selecting the actual client (codex or pi). Both clients receive the same contents, including scripts and references. The agent-config recipe enumerates the package members explicitly.
 
-```bash
-/plugin marketplace add cursor/plugins
-/plugin install pstack@cursor-plugins
+```text
+npx skills add https://github.com/wegatron/cursor_plugins/tree/main/harness/pstack/portable --global --agent codex
+npx skills add https://github.com/wegatron/cursor_plugins/tree/main/harness/pstack/portable --global --agent pi
 ```
 
-claude code leaves auto-update off for third-party marketplaces, so pstack stays on the version you installed. to turn it on, run `/plugin`, open the **marketplaces** tab, select `cursor-plugins`, and choose **enable auto-update**. to update once by hand, run `claude plugin update pstack@cursor-plugins`.
+Claude commands use `/pstack:poteto-mode`; Pi uses `/skill:poteto-mode`; in Codex explicitly invoke poteto-mode through the active client. Follow [model selection](./skills/poteto-mode/references/model-config.md), [Codex](./skills/poteto-mode/references/codex-runtime.md), [Pi](./skills/poteto-mode/references/pi-runtime.md) and [T3 execution](./skills/poteto-mode/references/t3-runtime.md) only where applicable. Native clients do not gain missing delegation capabilities merely by installing skills.
 
-claude code prefixes plugin commands and agents, so `/poteto-mode` is `/pstack:poteto-mode`. the [claude code adapter](./docs/harness/claude-code.md) maps every other cursor name. in claude code, `/pstack:setup-pstack` writes your model choices to `~/.claude/rules/pstack-models.md`, and a step that needs a cursor-only feature, such as bugbot or automations, is skipped with a one-line note.
+Edit source pstack files, stage new sources, run `node scripts/generate-pstack-harness-trees.mjs`, then stage generated files and preserve executable modes before `--check`. Claude installs the generated claude-code package; Codex/Pi install portable. Neither package is a second editing source.
 
-claude code installs a generated copy of pstack, including this readme and the guide, from [`harness/pstack/`](https://github.com/cursor/plugins/tree/main/harness/pstack) at the repository root. after you change pstack, run `node scripts/generate-pstack-harness-trees.mjs` from the repository root and commit the result. ci fails while the generated copy is out of date.
+External standards code-design, coding-style and code-quality-review remain owned by agent-config. Ensure each client can read their installed paths and conditional references before starting dependent work. This package does not duplicate them.
 
 ## get started
 
 two steps:
 
-1. run [`/setup-pstack`](./skills/setup-pstack/SKILL.md), pick a reasoning budget, and choose which models you want.
+1. run [`/setup-pstack`](./skills/setup-pstack/SKILL.md), choose the agent/model targets for the original configuration entries.
 2. use [`/poteto-mode`](./skills/poteto-mode/SKILL.md) whenever you're doing anything that requires rigor.
 
 new here? the [pstack guide](./docs/guide/README.md) walks you through a first real task, from setup and prompting through verification and overnight runs. stuck, or unsure which skill fits? ask [`/poteto-help`](./skills/poteto-help/SKILL.md).
@@ -102,9 +107,7 @@ when invoked it:
 
 the full rules and playbooks live in [`skills/poteto-mode/SKILL.md`](./skills/poteto-mode/SKILL.md).
 
-to keep [`/poteto-mode`](./skills/poteto-mode/SKILL.md) on across turns, pick it from the `/` menu and press option+enter (mac) or alt+enter (windows) instead of enter. that makes it a [custom mode](https://cursor.com/docs/skills#using-a-skill-as-a-custom-mode), which cursor offers in the agents window and the cli. it stays in context every turn until you exit the mode. plain enter attaches it to one message only.
-
-[`/poteto-mode`](./skills/poteto-mode/SKILL.md) works extremely well with cursor's `/loop` command. you can make cursor work for many hours without sacrificing rigor.
+Use the active client's explicit skill invocation to load poteto-mode in each fresh session. Cursor's custom-mode and loop features are not portable client capabilities; the matching runtime adapter defines available execution and completion mechanisms.
 
 ## skills
 
@@ -268,7 +271,7 @@ install `cursor-team-kit` alongside pstack if you want the full set.
 
 ## why are there no planning skills?
 
-cursor already has a great plan mode which works great with pstack. but personally, i don't believe in planning. the best spec is code. if you do want to make a plan, [`/poteto-mode`](./skills/poteto-mode/SKILL.md) covers it, but it's not a default. 
+This fork uses poteto-mode's existing playbooks to prepare a concrete scope, team, verification and MR proposal. The user may adjust it before implementation; approved stages then proceed without repeated kickoff prompts.
 
 ## make it yours
 
@@ -276,9 +279,7 @@ cursor already has a great plan mode which works great with pstack. but personal
 
 type [`/automate-me`](./skills/automate-me/SKILL.md). it mines your recent transcripts, drafts a `<your-name>-mode` skill from how you've actually worked, and routes through pstack underneath. you keep pstack as the base and end up with your own routing skill alongside `poteto-mode`.
 
-models are configurable too. type [`/setup-pstack`](./skills/setup-pstack/SKILL.md). it detects the models you have access to and writes a small always-applied rule mapping each role (code, judgment, the review panels) to a model. every skill reads it and falls back to sensible defaults when the rule is absent, so you override only what you want.
-
-when a default changes, a rule written before the change still pins the old default until you run `/setup-pstack` again. that run replaces the old defaults it recognizes and keeps any other role whose model differs from the default. to drop a pin it does not recognize, delete that role's line or the file first.
+Models are selected through [`/setup-pstack`](./skills/setup-pstack/SKILL.md). It shows available agent/model targets and saves confirmed choices to `~/.config/pstack/roles.json`. Invocation overrides take priority. Missing required entries stop the dependent work; no built-in default or inherited fallback is selected. Setup preserves entries it cannot validate in the current client.
 
 ## automations
 

@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # Test Behavior, Not Implementation
 
+In Claude Code, read [the client adapter](../../docs/harness/claude-code.md) before executing this skill.
+
 A test is a claim about what users of the code can observe through its interface: return values, errors, state they can read back, and effects on outside systems. Private helpers, internal call order, and intermediate data are implementation.
 
 Judge each test against two imagined edits:

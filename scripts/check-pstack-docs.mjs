@@ -11,7 +11,6 @@ import { fileURLToPath } from "node:url";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PSTACK = join(ROOT, "pstack");
 const GUIDE = "docs/guide";
-const SETUP = join(PSTACK, "skills", "setup-pstack", "SKILL.md");
 
 // Commands that ship with Cursor or Claude Code, not in this repository. Nothing here can verify them, so add a name
 // only after a public Cursor or Claude Code doc shows it.
@@ -22,11 +21,9 @@ const SMALL = "zero one two three four five six seven eight nine ten eleven twel
 const TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
 // "The twenty-three playbooks" claims the whole set. "Three playbooks scale it up" names a subset, so it is not checked.
 const CLAIM = /\b(?:(all|has|of|ships|the|with) )?(\d+|[a-z]+(?:-[a-z]+)?) (short )?(skills|principles|playbooks|agents)\b/gi;
-const SLASH = /(?<=^|[\s`(|"'>])\/(?:pstack:)?([a-z][a-z0-9-]*)(?![\w/<-])/gm;
+const SLASH = /(?<=^|[\s`(|"'>])\/(?:(?:pstack|skill):)?([a-z][a-z0-9-]*)(?![\w/<-])/gm;
 const LINK = /\]\(<?([^)\s>]+)>?(?:\s+"[^"]*")?\)/g;
 const AGENT = /subagent_type: "([^"]+)"/g;
-const MODEL_ID = /\b(?:claude-[a-z]+|grok|gpt)-\d(?:[\w.-]*\w)?/g;
-const MODEL_PROSE = /\b(opus|sonnet|grok) (\d+(?:\.\d+)?)\b/gi;
 
 function names(dir, keep) {
   return existsSync(dir) ? readdirSync(dir).filter((name) => keep(join(dir, name))).sort() : [];
@@ -42,7 +39,6 @@ const agents = names(join(PSTACK, "agents"), isMarkdown).map((name) => name.slic
 const teamKit = names(join(ROOT, "cursor-team-kit", "skills"), isSkill);
 const docs = ["README.md", ...names(join(PSTACK, GUIDE), isMarkdown).map((name) => `${GUIDE}/${name}`)];
 const text = new Map(docs.map((doc) => [doc, readFileSync(join(PSTACK, doc), "utf8")]));
-const setup = readFileSync(SETUP, "utf8");
 
 const problems = [];
 const lineOf = (doc, index) => text.get(doc).slice(0, index).split("\n").length;
@@ -114,13 +110,9 @@ for (const [doc, body] of text) {
   for (const { 1: name, index } of body.matchAll(AGENT)) {
     if (!agents.includes(name)) fail(doc, index, `names subagent_type "${name}", which pstack/agents does not ship`);
   }
-  for (const { 0: id, index } of body.matchAll(MODEL_ID)) {
-    if (!setup.includes(id)) fail(doc, index, `names model ${id}, which setup-pstack does not use`);
-  }
-  for (const { 0: match, 1: family, 2: version, index } of body.matchAll(MODEL_PROSE)) {
-    const prefix = family.toLowerCase() === "grok" ? `grok-${version}` : `claude-${family.toLowerCase()}-${version.replace(".", "-")}`;
-    if (!setup.includes(prefix)) fail(doc, index, `says "${match}", but setup-pstack has no ${prefix} default`);
-  }
+  if (/pstack-models\.(?:mdc|md)/.test(body)) fail(doc, 0, "documents a retired model configuration path");
+  if (/claude-[a-z]+-\d|gemini-\d|grok-\d|gpt-\d/.test(body)) fail(doc, 0, "documents a hardcoded model instead of configured targets");
+
 }
 
 const readme = text.get("README.md");

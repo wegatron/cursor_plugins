@@ -1,10 +1,15 @@
 # Make it yours
 
+> Upstream environment reference. Cursor-only paths, wake commands and early PR examples on this page apply only to that original environment. For this fork use [installation](../../README.md#install) and [task confirmation/delivery](../../skills/poteto-mode/SKILL.md#task-delivery); local MR drafts are reviewed during work and remote publication waits for the whole task. This notice does not waive evidence, scope or model-selection requirements.
+
+
 poteto-mode is one person's style. The playbooks, routing, and model roles underneath it work just as well with yours. This page covers generating a personal mode, capturing lessons from a session, fixing the repo so agents stop repeating mistakes, authoring a focused skill, and testing a skill change before you trust it.
 
 Start smaller than you think. You don't need many skills on day one, or even this whole plugin. Prompt plainly, watch where agents fail, and add a skill or a check when the same failure shows up twice.
 
 ## Generate your own mode with `/automate-me`
+
+> Upstream environment reference for this section: Cursor/GitHub-specific examples below are conditional. Use the active client adapter and project platform; local MR drafts develop during the task and remote publication waits for all tickets and integrated verification.
 
 ```text
 /automate-me
@@ -50,6 +55,8 @@ It reads recent commits, reverts, review comments, and comments that explain wor
 Run it with no argument and it finds the classes from history on its own. `/reflect` and `/correct` split the work. `/reflect` improves skills from one session. `/correct` changes the repo so a mistake class can't come back. Pair it with `/architect` when the fix is a new boundary. [Run many projects in parallel](./07-overnight.md#run-many-projects-in-parallel) has a prompt that does both across a whole repo.
 
 ## Author a focused skill
+
+> Upstream environment reference for this section: Cursor/GitHub-specific examples below are conditional. Use the active client adapter and project platform; local MR drafts develop during the task and remote publication waits for all tickets and integrated verification.
 
 When you already know the workflow you want to capture:
 

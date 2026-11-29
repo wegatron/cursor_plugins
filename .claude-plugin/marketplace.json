@@ -1,8 +1,7 @@
 {
-  "name": "cursor-plugins",
+  "name": "wegatron-plugins",
   "owner": {
-    "name": "Cursor",
-    "email": "plugins@cursor.com"
+    "name": "wegatron"
   },
   "plugins": [
     {

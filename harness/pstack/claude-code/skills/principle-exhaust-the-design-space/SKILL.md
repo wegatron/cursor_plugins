@@ -6,4 +6,6 @@ disable-model-invocation: true
 
 # Exhaust the Design Space
 
+In Claude Code, read [the client adapter](../../docs/harness/claude-code.md) before executing this skill.
+
 It also applies to product design decisions where user experience depends on feel, not logic.

@@ -14,13 +14,16 @@ on:
 
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
 
       - name: Install dependencies
         run: npm install --no-save ajv ajv-formats fast-check@4.5.3
@@ -31,5 +34,17 @@ jobs:
       - name: Check generated pstack harness trees
         run: node scripts/generate-pstack-harness-trees.mjs --check
 
+      - name: Check documentation and runtime contracts
+        run: |
+          node scripts/check-pstack-docs.mjs
+          node scripts/check-pstack-runtime.mjs
+
+      - name: Test configuration and package generation
+        run: node --test pstack/skills/setup-pstack/scripts/test/*.test.mjs scripts/test/*.test.mjs
+
+      - name: Install the complete portable group in a temporary home
+        run: python scripts/verify-pstack-install.py
+
       - name: Test pstack skill scripts
+        if: runner.os == 'Linux'
         run: node --disable-warning=ExperimentalWarning --test pstack/skills/*/scripts/test/*.test.ts

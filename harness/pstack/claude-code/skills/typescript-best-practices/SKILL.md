@@ -7,6 +7,8 @@ disable-model-invocation: true
 
 # TypeScript best practices
 
+In Claude Code, read [the client adapter](../../docs/harness/claude-code.md) before executing this skill.
+
 Apply the **type-system-discipline** principle skill first.
 
 | Rule | Summary |

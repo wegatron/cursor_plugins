@@ -1,5 +1,8 @@
 # Run work while you sleep
 
+> Upstream environment reference. Cursor-only paths, wake commands and early PR examples on this page apply only to that original environment. For this fork use [installation](../../README.md#install) and [task confirmation/delivery](../../skills/poteto-mode/SKILL.md#task-delivery); local MR drafts are reviewed during work and remote publication waits for the whole task. This notice does not waive evidence, scope or model-selection requirements.
+
+
 This is the payoff for everything before it. An agent you can trust to verify its own work is an agent you can leave alone with a hard task. What makes that safe isn't hope. It's a checkable finish condition, an isolated worktree or cloud agent, and a decision log you audit in the morning.
 
 ![She waves goodnight from the door while robots keep the factory running, one updating a DECISION LOG wall board under a BUILD LOOP ACTIVE sign.](./images/overnight.jpg)
@@ -16,6 +19,8 @@ A loop you don't trust just produces unchecked work faster, and the mess compoun
 Make the loop autonomous only after all four hold. Until then, run it while you watch.
 
 ## The overnight contract
+
+> Upstream environment reference for this section: Cursor/GitHub-specific examples below are conditional. Use the active client adapter and project platform; local MR drafts develop during the task and remote publication waits for all tickets and integrated verification.
 
 A good handoff has the goal, the finish condition, permissions, and an escape hatch. It doesn't need to be long:
 
@@ -93,6 +98,8 @@ A whole program, such as a migration across many packages, has no playbook of it
 
 ## Run many projects in parallel
 
+> Upstream environment reference for this section: Cursor/GitHub-specific examples below are conditional. Use the active client adapter and project platform; local MR drafts develop during the task and remote publication waits for all tickets and integrated verification.
+
 A [Cursor Project](https://cursor.com/blog/projects) gives one coordinator agent a persistent thread. The coordinator doesn't write code. It directs subagents, which run in the cloud by default, so the work continues when your laptop is closed. Start your prompts to the coordinator with `/poteto-mode`, and the subagents it spawns follow the playbooks. Each agent it starts reads [`worker.md`](../../skills/poteto-mode/worker.md) first, so workers hold to the kickoff's bar, decide reversible calls instead of asking you, and open PRs ready for review.
 
 A few habits help:
@@ -109,6 +116,8 @@ One prompt can carry a whole Project, from research through execution:
 ```
 
 ## Let loops start themselves
+
+> Upstream environment reference for this section: Cursor/GitHub-specific examples below are conditional. Use the active client adapter and project platform; local MR drafts develop during the task and remote publication waits for all tickets and integrated verification.
 
 Every loop above still waits for you to start it. A scheduled or event-driven automation removes that step. Software maintenance splits into stages that suit this well: triage a report, reproduce it, fix it, verify the fix. Two rules keep such a line trustworthy:
 

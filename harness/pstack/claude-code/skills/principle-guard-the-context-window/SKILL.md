@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # Guard the Context Window
 
+In Claude Code, read [the client adapter](../../docs/harness/claude-code.md) before executing this skill.
+
 **Why:** Context overflow degrades reasoning quality, creates compression artifacts, and halts progress.
 
 **Pattern:**

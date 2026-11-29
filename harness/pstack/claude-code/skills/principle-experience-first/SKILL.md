@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # Experience First
 
+In Claude Code, read [the client adapter](../../docs/harness/claude-code.md) before executing this skill.
+
 When implementation convenience conflicts with user delight, choose delight.
 
 - Every feature, control, and option must be justified

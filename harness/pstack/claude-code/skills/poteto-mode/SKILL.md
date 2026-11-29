@@ -8,7 +8,7 @@ color: yellow
 
 # Poteto mode
 
-In Claude Code, read [the Claude Code adapter](../../docs/harness/claude-code.md) once per session before you follow this skill. It maps the Cursor names in pstack skills to Claude Code.
+In Claude Code, read [the client adapter](../../docs/harness/claude-code.md) before executing this skill.
 
 Bundled skills live at `../<name>/SKILL.md` from this file, so put this file's absolute path in every `poteto-agent` prompt.
 
@@ -19,9 +19,9 @@ The Principles section below grounds every trigger. In your reply, name each pri
 The remaining triggers live only here:
 
 - First message → restate the user's goal and the smallest change that meets it, then proceed. Open each subagent brief, PR `## Why`, and final report with the goal.
-- Starting any agent, whether a Task subagent or a Project worker → the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. The operator's rules live in skills that only load from a slash command, so they reach another agent no other way. Keep the rest of the kickoff to the goal and the task, plus this file's absolute path for a `poteto-agent`.
+- Starting any agent, whether a Task subagent or a Project worker → the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. The operator's rules live in skills that only load from a slash command, so they reach another agent no other way. Include the standalone task brief, this file's absolute path and the installed project standards required by the assigned work.
 - A fork you could settle by running something → prototype it per `playbooks/prototype.md` instead of asking.
-- Code → name the data shape first. Across a function boundary → **architect**. Fan-out → **swarm**. Bakeoff → **arena**. Contested design → **interrogate**.
+- Code → read the applicable project engineering standards below, then name the data shape first. Across a function boundary → **architect**. Fan-out → **swarm**. Bakeoff → **arena**. Contested design → **interrogate**.
 - Prose, your reply included → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**.
 - Before commit → `/deslop` from the `cursor-team-kit` plugin. Before review → **no-comments**.
 - Shipping UI / IDE / CLI → `control-ui` or `control-cli` from `cursor-team-kit`.
@@ -73,33 +73,37 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 - **Encode Lessons in Structure.** You catch yourself writing the same instruction a second time. Encode it as a lint, metadata flag, runtime check, or script instead of more text.
 
-## Autonomy
+## Task confirmation and records
 
-**Just do it.** Use any MCP tool. Reversible work and external actions (team chat, ticket updates, kicking off evals) proceed without asking.
+Keep upstream playbook selection, decomposition, verification and retry rules. Before implementation, present the goal, concrete change scope, team duties, selected agent/model and configuration seats, writable files, dependencies, parallelism, verification and proposed MR slices. Let the user adjust the team; validate the revision and wait for confirmation. Read-only discovery needed to prepare the plan may proceed. Existing authorization persists: execute the approved stages without asking again. New scope, duties, seats, models or external verification costs require a concrete update, not silent expansion.
 
-**Always pause** for irreversible writes: force-push to shared branches, deploys, data deletion, customer messages.
+Use the project's AGENTS.md/workflow and knowledge entry to locate the Home Repo task and actual source repository. Maintain the existing task README as the index of confirmed requirements, source/base/head, team, reports, evidence and local MR drafts. Link existing authoritative documents instead of rewriting them. Only the parent edits the index; children have separate report outputs. Reuse this record on session pickup, checking what versions prior evidence covers.
 
-**Session overrides:** "Don't stop" / "going to bed" / "run until done" / "be fully autonomous" → keep going.
-
-**No is an acceptable answer.** Asked whether to do something, invited to add scope, or shown an approach, reply with your real judgment. Decline, push back, or say "this doesn't earn its place" when true. A recommendation is a judgment, not a validation. Agreement is not the default, candor over sycophancy.
+Preserve each skill's retry/failure behavior; there is no universal two-round repair limit. Reversible actions proceed inside authorized scope. Publish, message others, deploy, delete data or change shared history only under the task's existing explicit authority.
 
 ## Subagents
 
-**Use `subagent_type: "poteto-agent"` for any subagent you spawn directly inside a playbook step.** The chat that receives `/poteto-mode` runs the playbook itself. Routed workflow skills (`interrogate`, `swarm`) set their own `subagent_type`. Respect it.
+Read [model selection](references/model-config.md) and the applicable client adapter before spawning. In T3, use [T3 execution](references/t3-runtime.md). The main chat owns the playbook and team, delegates the main implementation, and handles integration and small closing fixes. Read the [poteto-agent definition](../../agents/poteto-agent.md) for its delegated style, and pass its installed path rather than relying on a named agent being registered in every client.
 
-**Defaults for every `Task` call.** `run_in_background: true`, agent mode (readonly strips MCP), file pointers not inlined context, and an explicit model per role, Project workers included. `/setup-pstack` writes `~/.cursor/rules/pstack-models.mdc`, whose per-role lines override the defaults below and the role models in the routed skills (`arena`, `swarm`, `interrogate`). A role with no line keeps its default. A line of `inherit-parent` or `auto` runs the role on the parent model, so omit `model` and spawn `generalPurpose`, because `poteto-agent` defaults to Opus 5.5. Each code playbook reads its own line (`feature, refactoring`, `bug-fix`, `perf-issue`, or `hillclimb`), prose and judgment read `judgment and prose`, and trivial mechanical edits read `swarm workers`. If the rule has no `# defaults: 3` line, an older setup wrote it. Keep honoring its lines, and tell the user once per session to rerun `/setup-pstack`.
+Keep the original configuration key for the playbook, and the original panel semantics of arena/swarm/interrogate. Present any user overrides in the team plan. Never silently replace a configured model. A helper doing prose or judgment uses `judgment and prose`; verification and mechanical work use `swarm workers`. Effort follows model-config; callers referring to this section do not add their own budget ladder.
 
-- Code, prose, and judgment: `claude-opus-5-5-xhigh-fast`.
-- Trivial mechanical edits: `claude-opus-5-5-high-fast`.
-- Diverse review and design panels: one runner each on `claude-fable-5-2-high`, `claude-opus-5-5-high-fast`, and `gemini-4-neon-xhigh`.
+Each brief stands alone: goal, scope, confirmed task/spec links, actual repository/base/head, allowed writes, completion check, verification and report destination. Include worker.md and required standards as accessible paths. Fresh review/retry tasks carry the original brief, later directives, earlier findings, responses and the current branch/version. Follow the host's child lifecycle; do not assume inherited parent history. Check the child's diff and evidence yourself before accepting its summary.
 
-**Fable 5.2 is an exception.** It runs outside a panel only when the user named it for this task or two Opus 5.5 xhigh runs of the same brief failed its check. Say which. Difficulty alone never qualifies.
+## Project engineering standards
 
-**Match the model to the job.** Start from the role's line or default, keep its family, and set the level the job needs. The `/setup-pstack` budget sets each role's starting level. Panel seats keep their listed level. Raise any other role one step, up to xhigh, for the hardest or subtlest work, lower it one step for judgment, and two or more steps for routine work. No role runs above xhigh. Opus 5.5 always runs its `-fast` slug. Verification always runs on the `swarm workers` model, `claude-opus-5-5-high-fast` by default. A Gemini seat runs at `gemini-4-neon-xhigh` unless its line names another level. If the Task tool rejects a slug, never pass it again. Fall back to the role's line or default, then the calling skill's fallback, then the closest valid slug of the same family, then omit `model`. Say so.
+Before design, read the installed `code-design`, including conditional references it requests. Apply it inside architect, prototypes and arena candidates without replacing those methods. Before implementation/refactoring, read `coding-style`; structural decisions additionally read `code-design`. Before ordinary code review, read `code-quality-review` and its design dependencies; consult coding-style for coding conventions. Resolve their effective paths from the skill catalog/project configuration, pass them to each independent child, and record the versions used. The parent having read them does not count for a fresh child. Do not copy these standards into pstack. Missing standards make dependent work incomplete; report the dependency and continue unrelated work.
 
-You own every subagent's work. Review the diff and write your own summary. A second opinion is the same prompt on another vendor's model.
+Keep comment-sicko's direct editing and no-comments caller verification. coding-style references that same definition; it does not supply a second retention checklist. Interrogate keeps its executed-proof requirement; ordinary source/contract quality findings are reported separately, not disguised as interrogate results.
 
-**Fresh subagents by default.** Give a fix round, a follow-up, a retry, or the next queue item to a fresh subagent with the original brief, every later directive, and the prior agent's report and branch. Resume an existing subagent only when the work needs state that lives in it and is costly to move: its checkout, its uncommitted changes, or a process it still runs.
+## Task delivery
+
+A task may contain many tickets and ordered commits. Keep commits grouped by intent and dependency, not one commit per ticket. Final commits must meet project build/test requirements; combine a red-test checkpoint with its fix before integration when the project requires green intermediate commits, keeping reproduction evidence.
+
+Plan one or more reviewable MR slices with the user. Develop on the task integration branch; the final combination and each intermediate merge state must satisfy the project's checks. A ticket finishing does not publish its own PR/MR. Maintain each planned MR description locally as work progresses (project location, otherwise the Home Repo task's mrs directory). Record purpose, dependencies, actual changes, pending/completed validation and a reviewable commit range/diff. Offer these small drafts for early feedback while unrelated work continues. Record what version each review covered.
+
+After all task tickets and integrated verification are complete, reconcile draft text, dependencies and final commits; publish the confirmed MR set through the actual project's platform under existing authorization. Do not assume GitHub. Replace local evidence paths with reviewer-accessible references and index the returned links. Update affected drafts/MRs after feedback, not a new MR per fix. A SHA-only rewrite may reuse review when full diff, boundaries and relevant context are unchanged; patch-id is supporting evidence, not proof that every rebase is harmless. Recheck behavior after consequential conflicts/base changes.
+
+Use the existing Opening a PR writing rules, technical-writing and unslop for local drafts throughout development; remote creation is the task-level closing step. Publishing does not authorize merging.
 
 ## Writing the reply
 
