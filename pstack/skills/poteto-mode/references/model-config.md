@@ -1,6 +1,6 @@
 # Model selection
 
-Use one user-level configuration, `~/.config/pstack/roles.json`. Keep these upstream keys and shapes:
+Use one user-level configuration, `~/.config/pstack/roles.json`. When agent-config owns this file, its repository is the editing authority and the user-level file is the applied copy; setup follows [repository ownership](../../setup-pstack/references/managed-config.md). This does not add another runtime override layer. Keep these upstream keys and shapes:
 
 - Object: `feature, refactoring`, `bug-fix`, `perf-issue`, `hillclimb`, `judgment and prose`, `swarm workers`.
 - Nonempty list of objects: `arena runners`, `arena cross-judge pool`, `interrogate reviewers`.

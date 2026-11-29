@@ -1,0 +1,14 @@
+# Repository-managed roles
+
+Before changing roles, read only the `.config/pstack/roles.json` entry in `~/.agent-config/installed.json`. This is a local ownership receipt, not another model configuration layer. The runtime still reads `~/.config/pstack/roles.json` and invocation overrides still take priority.
+
+If the entry has `format: pstack-roles`, use its `repository_root`, `source_path`, `resource` and `release_profile` to locate the authority:
+
+1. Confirm the repository exists, `source_path` resolves to `<repository_root>/configs/pstack/roles.json`, and that repository's catalog resource has `type: config`, `format: pstack-roles` and the matching relative path. Confirm the resource is selected in the recorded release profile. Never execute arbitrary commands from a receipt. If these checks fail, report the stale ownership record; do not fall back to editing the runtime copy or guess another checkout.
+2. Read both the repository source and the runtime copy. Use the repository source for existing choices. Run this repository's plan for the specific resource before editing; local divergence must be resolved explicitly, not overwritten. Show any source/runtime difference and preserve entries the active environment cannot validate.
+3. Present changes and obtain the user's selection as usual. Validate the candidate with the bundled resolver for every configured role. Save only the confirmed changes to the repository source, then run plan/apply for this resource. Use the repository's Python environment and invoke `-m agent_config.cli --root <repository_root> plan --live --profile <release_profile> --resource <resource>`, then the same arguments with `apply` replacing `plan`. Apply refuses unowned or locally modified runtime content. If apply fails, report that the repository edit exists but is not applied; do not write around the conflict directly.
+4. Read back the runtime file and resolve the changed roles from it. Report the source path, runtime path and pending Git changes. Do not automatically commit or push without existing user authorization. Other devices pull this repository and apply this resource; they need not run setup again.
+
+If there is no matching receipt, this is not yet a managed installation. When the user identifies an agent-config repository as the authority, establish ownership through its plan/apply first; do not create an independent runtime configuration. Otherwise retain setup's standalone behavior. Repository or global file absence does not authorize hardcoded models.
+
+A repository move requires applying from the new checkout to refresh this machine's receipt. Receipts contain machine-specific absolute paths and must not be copied between machines. The source JSON contains only role selections, never those paths or provider credentials.
