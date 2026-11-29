@@ -25,6 +25,10 @@ jobs:
         with:
           node-version: 24
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
       - name: Install dependencies
         run: npm install --no-save ajv ajv-formats fast-check@4.5.3
 

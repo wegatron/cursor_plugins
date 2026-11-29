@@ -1,5 +1,7 @@
 # T3 execution
 
+Read [runtime term mappings](runtime-terms.md) for this client before executing upstream tool references.
+
 Read this when T3 tools are present, regardless of the client running the current model. Read [model selection](model-config.md) before delegation. Consult active schemas rather than inventing parameters.
 
 1. Discover capabilities before the first T3 delegation. Complete a truncated directory with a targeted search. Refresh after a relevant failure or user-selected provider change.

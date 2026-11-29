@@ -1,5 +1,7 @@
 # pstack in Claude Code
 
+Read [runtime term mappings](../../skills/poteto-mode/references/runtime-terms.md) for this client before executing upstream tool references.
+
 Read [model selection](../../skills/poteto-mode/references/model-config.md). If T3 tools are present, also read [T3 execution](../../skills/poteto-mode/references/t3-runtime.md); its lifecycle is the one to use for T3 delegates. Do not translate a configured non-Claude target into the parent model.
 
 ## Tools and paths

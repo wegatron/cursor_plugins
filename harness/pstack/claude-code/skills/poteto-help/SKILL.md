@@ -12,7 +12,7 @@ Answer the user's question about pstack, hand them a prompt they can send, and l
 
 A message that asks for work, such as "use pstack to fix this bug", is not a help question. Read [`poteto-mode`](../poteto-mode/SKILL.md), do the work under it, and mention once that a Custom Mode keeps it on.
 
-This file maps questions to the skills and guide pages that hold the answers. Those files own the details. Read the file you route to before you quote it, and trust it when it disagrees with this map. The links here point into the installed plugin, which the user may not be able to open, so give the user the file's public copy: `https://github.com/cursor/plugins/blob/main/pstack/` followed by its path.
+This file maps questions to the skills and guide pages that hold the answers. Those files own the details. Read the file you route to before you quote it, and trust it when it disagrees with this map. The links here point into the installed plugin, which the user may not be able to open, so give the user the file's public copy: `https://github.com/wegatron/cursor_plugins/blob/main/pstack/` followed by its path.
 
 ## Find out what they need
 
@@ -37,7 +37,7 @@ When the model rule is missing and it matters, ask whether the user wants to sel
 
 ## Get set up
 
-1. Install with `/add-plugin pstack` in chat, or from Customize in the sidebar.
+1. Follow the fork [installation instructions](../../README.md#install) for the active client: Claude plugin or the complete Codex/Pi portable group.
 2. Run [`/setup-pstack`](../setup-pstack/SKILL.md). It presents agent/model choices for the upstream entries and writes the confirmed global configuration. The rule applies to new chats. Then it offers once each to generate a verification skill and a formal verification skill for the project, unless the project already has one.
 3. Start a real task with `/poteto-mode`, a goal, and a check that can pass or fail.
 
@@ -45,9 +45,9 @@ Installing changes nothing until the user invokes a skill. Only `/setup-pstack` 
 
 If cost is the worry, inspect the selected targets and panel size with setup-pstack. Present proposed changes before saving; there is no budget ladder or inherited fallback. A panel runs only after its task team is confirmed.
 
-pstack is built for Cursor, and it also installs in Claude Code with `/plugin marketplace add wegatron/cursor_plugins`, then `/plugin install pstack@wegatron-plugins`. There, each command takes a `pstack:` prefix, such as `/pstack:poteto-mode`. The [Claude Code adapter](../../docs/harness/claude-code.md) maps the Cursor names, and a step that needs a Cursor-only feature, such as Bugbot or Automations, is skipped with a one-line note.
+pstack is built for Cursor, and it also installs in Claude Code with `/plugin marketplace add wegatron/cursor_plugins`, then `/plugin install pstack@wegatron-plugins`. There, each command takes a `pstack:` prefix, such as `/pstack:poteto-mode`. The [Claude Code adapter](../../docs/harness/claude-code.md) maps the Cursor names, and unavailable required capabilities are reported as gaps; a skipped step is never counted as completed.
 
-Other tools can read the skills, using the portable package and their client adapter. But most workflow skills, including `/poteto-mode`, `/how`, and `/teach`, spawn Cursor subagents, some with configured targets. The actual client/T3 tool schema decides available delegation and event handling; report gaps instead of pretending Cursor capabilities exist.
+Other tools can read the skills, using the portable package and their client adapter. But most workflow skills, including `/poteto-mode`, `/how`, and `/teach`, delegate through the active client adapter using configured targets. The actual client/T3 tool schema decides available delegation and event handling; report gaps instead of pretending Cursor capabilities exist.
 
 ## Start a task with `/poteto-mode`
 

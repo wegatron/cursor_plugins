@@ -4,6 +4,8 @@ import { basename, dirname, extname, isAbsolute, join, posix, relative, resolve 
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 
+import { checkRuntimeCoverage } from "./pstack-runtime-coverage.mjs";
+
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SOURCE = join(ROOT, "pstack");
 const OUT = join(ROOT, "harness", "pstack");
@@ -47,6 +49,7 @@ for (const skill of skills) {
   const name = text.match(/^---\n[\s\S]*?^name:\s*["']?([^\n"']+)/m)?.[1].trim();
   if (name !== skill || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(skill) || skill.length > 64) problems.push(`Invalid skill name: ${skill}`);
 }
+problems.push(...checkRuntimeCoverage(SOURCE, walk(join(SOURCE, "skills")).filter(path => path.endsWith(".md")).map(path => readFileSync(path, "utf8"))));
 const agentTargets = new Map([
   ["agents/poteto-agent.md", "skills/poteto-mode/references/poteto-agent.md"],
   ["agents/comment-sicko.md", "skills/no-comments/references/comment-sicko.md"],
@@ -78,9 +81,6 @@ function render(kind) {
       const mapped = kind === "portable" ? agentTargets.get(dest) ?? dest : dest;
       const suffix = href.slice(href.search(/[?#]|$/));
       if (has(files, mapped) && (kind !== "portable" || mapped.startsWith("skills/"))) return whole.replace(href, (posix.relative(posix.dirname(path), mapped) || posix.basename(mapped)) + suffix);
-      if (kind === "portable" && dest === "docs/harness/claude-code.md") {
-        return whole.replace(href, posix.relative(posix.dirname(path), "skills/poteto-mode/references/t3-runtime.md") + suffix);
-      }
       const linkKind = statSync(join(SOURCE, dest)).isDirectory() ? "tree" : "blob";
       return whole.replace(href, `${GITHUB}/${linkKind}/main/pstack/${dest}${suffix}`);
     });

@@ -1,5 +1,7 @@
 # Pi runtime
 
+Read [runtime term mappings](runtime-terms.md) for this client before executing upstream tool references.
+
 Pi reads Agent Skills directories and their bundled resources. Use `/skill:poteto-mode` (or `/skill:<name>`) for explicit invocation. Follow the effective skill path Pi supplies; do not assume a Claude plugin or named Claude Agent is registered.
 
 Use Pi's currently exposed read/edit/write/bash tools and any actually installed extension tools. Map todos and questions to exposed capabilities, or maintain a concise checklist and ask the user directly. Pi's model/provider identifiers are not automatically T3 instance IDs or Claude short aliases. Read [model selection](model-config.md), and validate a requested target before starting work.

@@ -217,7 +217,7 @@ help:              /poteto-help which skill should i use to review this branch?
 
 [`/poteto-mode`](skills/poteto-mode/SKILL.md) runs in the chat that receives it. that chat owns the playbook, the todo list, and every subagent spawn.
 
-pstack also ships [`subagent_type: "poteto-agent"`](agents/poteto-agent.md) as the wrapper for delegates spawned during a run. it reads `poteto-mode` in full, including its inline principles index, before doing any work. substituting `generalPurpose` skips that read and drifts. do not spawn `poteto-agent` to run the playbook itself.
+pstack also ships the [poteto-agent definition](agents/poteto-agent.md) for delegates spawned during a run. Use a named agent only when the client registers it; otherwise pass the actual definition path through its adapter. it reads `poteto-mode` in full, including its inline principles index, before doing any work. a generic delegate must still read that definition and the full mode. do not spawn `poteto-agent` to run the playbook itself.
 
 [`/poteto-mode`](skills/poteto-mode/SKILL.md) and [`subagent_type: "poteto-agent"`](agents/poteto-agent.md) route through the same wrapper.
 

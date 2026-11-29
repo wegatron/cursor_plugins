@@ -21,7 +21,7 @@ def main():
         env = dict(os.environ, HOME=str(home), USERPROFILE=str(home), CODEX_HOME=str(home / ".codex"),
                    CLAUDE_CONFIG_DIR=str(home / ".claude"), PI_CODING_AGENT_DIR=str(home / ".pi/agent"),
                    XDG_CONFIG_HOME=str(home / ".config"), DISABLE_TELEMETRY="1")
-        command = [shutil.which("npx.cmd" if os.name == "nt" else "npx"), "--yes", "skills@latest", "add", str(SOURCE.parent),
+        command = [shutil.which("npx.cmd" if os.name == "nt" else "npx"), "--yes", "skills@1.9.1", "add", str(SOURCE.parent),
                    "--skill", "*", "--global", "--agent", "codex", "pi", "--yes", "--json"]
         result = subprocess.run(command, cwd=home, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace")
         if result.returncode:

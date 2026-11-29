@@ -1,5 +1,7 @@
 # Codex runtime
 
+Read [runtime term mappings](runtime-terms.md) for this client before executing upstream tool references.
+
 Read the actual installed skill and its relative resources; invoke a skill explicitly through the current Codex surface when needed. Keep project standards in their existing source/install locations. Do not load the Claude plugin adapter merely because this skill originated in pstack.
 
 Use exposed file/command tools for reading and editing, the plan tool for todos, and the question tool (or a concise user question when unavailable) for unresolved decisions. Do not pass Cursor `Task`/cloud fields to native spawn tools. Inspect current tool schemas for native subagents, model selection and completion behavior.

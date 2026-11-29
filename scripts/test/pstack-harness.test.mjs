@@ -12,14 +12,17 @@ function fixture(t) {
   t.after(() => rmSync(root, { recursive: true, force: true }));
   function put(path, text) { mkdirSync(dirname(join(root, path)), { recursive: true }); writeFileSync(join(root, path), text); }
   put("scripts/generate-pstack-harness-trees.mjs", readFileSync(generator));
+  put("scripts/pstack-runtime-coverage.mjs", readFileSync(new URL("../pstack-runtime-coverage.mjs", import.meta.url)));
+  put("scripts/check-pstack-runtime.mjs", readFileSync(new URL("../check-pstack-runtime.mjs", import.meta.url)));
+  put("pstack/skills/poteto-mode/references/runtime-terms.md", readFileSync(new URL("../../pstack/skills/poteto-mode/references/runtime-terms.md", import.meta.url)));
   put("pstack/README.md", "# Pstack\n"); put("pstack/LICENSE", "MIT\r\n");
   put("pstack/plugin.json", '{"name":"pstack","version":"1.0.0"}');
   put("pstack/docs/guide/01-setup.md", "# Setup\n");
-  put("pstack/docs/harness/claude-code.md", "# Adapter\n`Task` poteto-agent comment-sicko Run another pstack skill\n");
+  put("pstack/docs/harness/claude-code.md", "# Adapter\n[Terms](../../skills/poteto-mode/references/runtime-terms.md)\n`Task` poteto-agent comment-sicko Run another pstack skill\n");
   put("pstack/agents/poteto-agent.md", "# Agent\n"); put("pstack/agents/comment-sicko.md", "# Comments\n");
   put("pstack/skills/poteto-mode/SKILL.md", "---\r\nname: poteto-mode\r\ndescription: test\r\n---\r\n# Mode\r\nUse `Task`. [Agent](../../agents/poteto-agent.md)\r\n");
   put("pstack/skills/no-comments/SKILL.md", "---\nname: no-comments\ndescription: test\n---\n# Comments\nUse `Task`. [Agent](../../agents/comment-sicko.md)\n");
-  for (const runtime of ["codex-runtime", "pi-runtime", "t3-runtime"]) put(`pstack/skills/poteto-mode/references/${runtime}.md`, "# Runtime\n");
+  for (const runtime of ["codex-runtime", "pi-runtime", "t3-runtime"]) put(`pstack/skills/poteto-mode/references/${runtime}.md`, "# Runtime\n[Terms](runtime-terms.md)\n");
   put("pstack/skills/poteto-mode/scripts/run", "#!/bin/sh\necho ok\n");
   const git = (...args) => spawnSync("git", args, { cwd: root, encoding: "utf8" });
   assert.equal(git("init", "-q").status, 0); git("config", "core.autocrlf", "false");
@@ -79,4 +82,31 @@ test("generation refuses a redirected output ancestor", t => {
   assert.notEqual(result.status, 0);
   assert.match(result.stderr, /Unsafe generated output/);
   assert.equal(readFileSync(join(f.root, "outside/pstack/keep.txt"), "utf8"), "keep");
+});
+
+
+test("portable help preserves the Claude adapter link meaning", t => {
+  const f = fixture(t);
+  f.put("pstack/skills/no-comments/SKILL.md", "---\nname: no-comments\n---\n# Help\n[Claude adapter](../../docs/harness/claude-code.md)\n");
+  assert.equal(f.run().status, 0);
+  const text = readFileSync(join(f.root, "harness/pstack/portable/skills/no-comments/SKILL.md"), "utf8");
+  assert.match(text, /\[Claude adapter\]\(https:\/\/github.com\/wegatron\/cursor_plugins\/blob\/main\/pstack\/docs\/harness\/claude-code.md\)/);
+});
+
+test("missing runtime term mapping fails generation, not just documentation checks", t => {
+  const f = fixture(t);
+  const path = "pstack/skills/poteto-mode/references/runtime-terms.md";
+  const matrix = readFileSync(join(f.root, path), "utf8");
+  f.put(path, matrix.split("\n").filter(line => !line.startsWith("| `Task` |")).join("\n"));
+  assert.match(f.run().stderr, /No complete Claude\/Codex\/Pi\/T3 runtime mapping for `Task`/);
+});
+
+test("runtime scan rejects operational Cursor paths and new hardcoded model families", t => {
+  const f = fixture(t);
+  for (const bad of ["Read agent-transcripts/", "Spawn generalPurpose", "Use gemini-4-neon", "Use claude-fable-5", "https://github.com/cursor/plugins"] ) {
+    f.put("pstack/skills/no-comments/SKILL.md", "---\nname: no-comments\n---\n# Help\n" + bad);
+    const result = spawnSync(process.execPath, ["scripts/check-pstack-runtime.mjs"], { cwd: f.root, encoding: "utf8" });
+    assert.notEqual(result.status, 0, bad);
+    assert.match(result.stderr, /obsolete runtime model contract|unadapted execution/);
+  }
 });
