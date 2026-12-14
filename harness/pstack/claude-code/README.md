@@ -154,6 +154,7 @@ Use the active client's explicit skill invocation to load poteto-mode in each fr
 | [`/typescript-best-practices`](skills/typescript-best-practices/SKILL.md) | you're reading or editing typescript. grounds the type-system-discipline principle in syntax. |
 | [`/figure-it-out`](skills/figure-it-out/SKILL.md) | no bundled playbook fits. designs a rigorous, auditable playbook for the task. |
 | [`/show-me-your-work`](skills/show-me-your-work/SKILL.md) | you want a reviewable decision trail. logs decisions to a tsv you can commit. |
+| [`/task-board`](skills/task-board/SKILL.md) | you want a single-file working-state blackboard (`BOARD.md`) for multi-round investigations or experiments. keeps a 30-second causal view at the top, current truth and ruled-out paths below, and raw artifacts under `data/R<nn>/`. |
 | [`/create-verification-skill`](skills/create-verification-skill/SKILL.md) | your project has no scripted way to prove app behavior. generates a project-local verify skill with a feature map, for any language or platform. |
 | [`/maintain-verification-skill`](skills/maintain-verification-skill/SKILL.md) | your verify skill's feature map has drifted from the app. source wave + one live pass, at most one PR of proven corrections. |
 | [`/create-formal-verification-skill`](skills/create-formal-verification-skill/SKILL.md) | tests can't reach the case that breaks a race, retry, state machine, parser, or unsafe code. verifies one property with the tool that fits and generates a project-local skill to recheck it on every change. |
@@ -209,6 +210,7 @@ reflect:           /reflect that took too long. capture what we learned so the n
 correct:           /correct
 no-prose:          /no-prose
 show-me-your-work: /show-me-your-work keep a decision trail i can review when i'm back.
+task-board:        /task-board initialize and maintain BOARD.md for this multi-round investigation.
 automate-me:       /automate-me
 help:              /poteto-help which skill should i use to review this branch?
 ```
